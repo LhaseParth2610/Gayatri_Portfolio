@@ -19,6 +19,42 @@ type ProjectType = {
 const projects: ProjectType[] = [
   {
     id: '01',
+    title: 'A City Is Cut — Vogue Forces of Fashion ’26',
+    subtitle: 'With Sarah & Sandeep',
+    concept: 'A skyline built from the hidden backbone of a garment - exploring how alike architecture and tailoring really are: a pattern is a blueprint, a cut is a design decision, and everything still comes down to someone’s hands.',
+    details: 'Created with the design team at Sarah & Sandeep, the installation uses materials normally concealed inside clothing - canvas, horsehair, felt, Bemberg lining and buckles. Panels become surfaces, seams become connections and folds become structure. At its centre, the main garments are crafted from 100% recycled nylon and dyed hemp, a quiet ode to the brand’s design origins.',
+    mainImage: '/vogue/look-5.jpg',
+    folderImages: [
+      { src: '/vogue/look-1.jpg', label: 'A City Is Cut 1' },
+      { src: '/vogue/look-2.jpg', label: 'A City Is Cut 2' },
+      { src: '/vogue/look-3.jpg', label: 'A City Is Cut 3' },
+      { src: '/vogue/look-4.jpg', label: 'A City Is Cut 4' },
+      { src: '/vogue/look-5.jpg', label: 'A City Is Cut 5' },
+      { src: '/vogue/look-6.jpg', label: 'A City Is Cut 6' },
+      { src: '/vogue/look-7.jpg', label: 'A City Is Cut 7' },
+      { src: '/vogue/look-8.jpg', label: 'A City Is Cut 8' }
+    ]
+  },
+  {
+    id: '02',
+    title: 'Sartorial Leisure',
+    subtitle: 'Menswear Leisure Line',
+    concept: 'A contemporary interpretation of relaxed tailoring that bridges formal sophistication with everyday ease. The collection explores versatile wardrobe essentials ranging from structured shackets and refined separates to relaxed blazers and casual suits.',
+    details: 'Balancing sharp tailoring with softer silhouettes, comfortable fabrics and considered detailing, the line redefines modern dressing through effortless versatility. Each garment is designed to transition seamlessly between casual and elevated occasions while maintaining a distinct sartorial identity.',
+    mainImage: '/sartorial/cover.png',
+    folderImages: [
+      { src: '/sartorial/look-1.png', label: 'Sartorial Leisure 1' },
+      { src: '/sartorial/look-2.png', label: 'Sartorial Leisure 2' },
+      { src: '/sartorial/look-3.png', label: 'Sartorial Leisure 3' },
+      { src: '/sartorial/look-4.png', label: 'Sartorial Leisure 4' },
+      { src: '/sartorial/look-5.png', label: 'Sartorial Leisure 5' },
+      { src: '/sartorial/look-6.png', label: 'Sartorial Leisure 6' },
+      { src: '/sartorial/look-8.png', label: 'Sartorial Leisure 7' },
+      { src: '/sartorial/look-9.png', label: 'Sartorial Leisure 8' }
+    ]
+  },
+  {
+    id: '03',
     title: "Metropolitan Muses",
     subtitle: 'Luxury with depth.',
     concept: 'In a world that never stops performing. Inspired by how luxury seduces it Explores the balance between structure and emotion within metropolitan life.',
@@ -33,7 +69,7 @@ const projects: ProjectType[] = [
     ]
   },
   {
-    id: '02',
+    id: '04',
     title: 'Celestials Unbound',
     subtitle: 'Architects of the Universe',
     concept: 'Within the realm of the Architects of the Universe, a mystifying aura permeates the cosmos, where their divine touch shapes the universe just beyond the reach. Depicted through otherworldly structured silhouettes that depict power and control.',
@@ -48,7 +84,7 @@ const projects: ProjectType[] = [
     ]
   },
   {
-    id: '03',
+    id: '05',
     title: 'Project Menswear',
     subtitle: 'The Corporate Mutant',
     concept: 'The collection imagines a corporate individual navigating economic instability, changing work cultures, and personal expression.',
@@ -68,7 +104,7 @@ const projects: ProjectType[] = [
     ]
   },
   {
-    id: '04',
+    id: '06',
     title: 'Womenswear',
     subtitle: 'Oriental Decadence & Mob Wife Core',
     concept: 'Imperial Noir explores the darker side of luxury through a palette of oxblood red, black lacquer, aged gold, and warm neutrals.',
@@ -83,7 +119,7 @@ const projects: ProjectType[] = [
     ]
   },
   {
-    id: '05',
+    id: '07',
     title: 'Phool Patti',
     subtitle: 'Aligarh’s Delicate Craft',
     concept: 'This collection shares the story of creating a clothing collection that brings back Aligarh’s phool patti embroidery - a delicate craft of embroidery kept alive by local artisans for generations.',
@@ -202,7 +238,7 @@ export default function App() {
             </div>
 
             <div className="w-full h-[82vh] relative cursor-grab active:cursor-grabbing border-b border-[#222]">
-              {selectedProject.id === '03' || selectedProject.id === '04' || selectedProject.id === '05' ? (
+              {['01', '02', '05', '06', '07'].includes(selectedProject.id) ? (
                 <>
                   <FocusCarousel
                     images={selectedProject.folderImages || []}
@@ -240,7 +276,7 @@ export default function App() {
             </div>
 
             <div className="w-full px-6 md:px-12 lg:px-24 py-16 pb-32 text-left">
-              {selectedProject.id === '03' ? (
+              {selectedProject.id === '05' ? (
                 <>
                   <h2 className="font-editorial text-4xl md:text-6xl tracking-[0.15em] mb-6 text-white uppercase font-light">
                     {selectedProject.subtitle}
@@ -258,7 +294,7 @@ export default function App() {
                     {selectedProject.title}
                   </h2>
                   
-                  {selectedProject.id === '01' && (
+                  {selectedProject.id === '03' && (
                     <div className="w-full h-[60vh] my-8 relative border border-[#222] bg-[#0a0a0a]">
                       <FocusCarousel
                         images={[
@@ -277,7 +313,7 @@ export default function App() {
                     </div>
                   )}
 
-                  {selectedProject.id === '02' && (
+                  {selectedProject.id === '04' && (
                     <div className="w-full h-[60vh] my-8 relative border border-[#222] bg-[#0a0a0a]">
                       <FocusCarousel
                         images={[
@@ -470,13 +506,13 @@ export default function App() {
 
                   {/* Project Image Area */}
                   <div
-                    className={`md:col-span-7 aspect-[16/9] md:aspect-auto h-auto md:h-[80vh] w-full overflow-hidden relative ${index % 2 !== 0 ? 'md:order-last' : ''} cursor-pointer group-hover:shadow-[0_0_50px_rgba(176,158,141,0.1)] transition-shadow duration-500`}
+                    className={`md:col-span-7 h-auto w-full overflow-hidden relative ${index % 2 !== 0 ? 'md:order-last' : ''} cursor-pointer group-hover:shadow-[0_0_50px_rgba(176,158,141,0.1)] transition-shadow duration-500`}
                     onClick={() => setSelectedProject(item)}
                   >
                     <img
                       src={item.mainImage}
                       alt={item.title}
-                      className="w-full h-full object-cover transition-transform duration-[2.5s] ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover:scale-110"
+                      className="block w-full h-auto max-h-[85vh] object-contain transition-transform duration-[2.5s] ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover:scale-110"
                     />
 
                     {/* Dark gradient overlay */}

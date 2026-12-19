@@ -109,7 +109,7 @@ export default function FocusCarousel({ images }: FocusCarouselProps) {
                   damping: 20,
                   mass: 1,
                 }}
-                className="absolute w-[80vw] md:w-[600px] h-[50vh] md:h-[600px] rounded-lg overflow-hidden shadow-2xl cursor-pointer"
+                className="absolute rounded-lg overflow-hidden shadow-2xl cursor-pointer"
                 onClick={() => {
                   if (absoluteOffset !== 0) {
                     setDirection(isLeft ? -1 : 1);
@@ -123,7 +123,7 @@ export default function FocusCarousel({ images }: FocusCarouselProps) {
                 <img
                   src={img.src}
                   alt={img.label}
-                  className="w-full h-full object-contain"
+                  className="block w-auto h-auto max-w-[80vw] md:max-w-[min(900px,70vw)] max-h-[50vh] md:max-h-[60vh] object-contain"
                   referrerPolicy="no-referrer"
                 />
               </motion.div>

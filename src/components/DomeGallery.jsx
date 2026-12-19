@@ -224,11 +224,13 @@ export default function DomeGallery({
           const tempRect = tempDiv.getBoundingClientRect();
           document.body.removeChild(tempDiv);
 
-          let finalW = tempRect.width;
-          let finalH = tempRect.height;
           const maxAllowedW = frameR.width * 0.9;
           const maxAllowedH = frameR.height * 0.85;
-          const ratio = finalW / finalH;
+          const ovImg = enlargedOverlay.querySelector('img');
+          const natRatio = ovImg && ovImg.naturalWidth && ovImg.naturalHeight ? ovImg.naturalWidth / ovImg.naturalHeight : 0;
+          const ratio = natRatio || tempRect.width / tempRect.height;
+          let finalW = natRatio ? maxAllowedW : tempRect.width;
+          let finalH = finalW / ratio;
 
           if (finalW > maxAllowedW) {
             finalW = maxAllowedW;
@@ -614,12 +616,12 @@ export default function DomeGallery({
           const tempRect = tempDiv.getBoundingClientRect();
           document.body.removeChild(tempDiv);
 
-          let finalWidth = tempRect.width;
-          let finalHeight = tempRect.height;
-
           const maxAllowedWidth = frameR.width * 0.9;
           const maxAllowedHeight = frameR.height * 0.85;
-          const ratio = finalWidth / finalHeight;
+          const natRatio = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0;
+          const ratio = natRatio || tempRect.width / tempRect.height;
+          let finalWidth = natRatio ? maxAllowedWidth : tempRect.width;
+          let finalHeight = finalWidth / ratio;
 
           if (finalWidth > maxAllowedWidth) {
             finalWidth = maxAllowedWidth;
